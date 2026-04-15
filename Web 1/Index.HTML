@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alberth Sandy | Personal Website</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial;
+}
+
+body {
+  background: #0a0014;
+  color: white;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background: #140028;
+  position: fixed;
+  width: 100%;
+  top: 0;
+}
+
+nav ul {
+  display: flex;
+  gap: 15px;
+  list-style: none;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 120px 20px;
+  background: linear-gradient(135deg, #140028, #4b0082);
+}
+
+.profile-img {
+  width: 120px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+
+/* SECTION */
+section {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+/* SKILLS */
+.skills {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.skills div {
+  background: #7b2cff;
+  padding: 10px 20px;
+  border-radius: 20px;
+}
+
+/* PORTFOLIO */
+.grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #1a0033;
+  padding: 20px;
+  width: 200px;
+  border-radius: 10px;
+  border: 1px solid #7b2cff;
+  transition: 0.3s;
+}
+
+/* CONTACT */
+.icon {
+  width: 40px;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+.icon:hover {
+  transform: scale(1.2);
+}
+
+/* FOOTER */
+footer {
+  padding: 20px;
+  background: #140028;
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h1>ALBERTH SANDY D</h1>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="https://via.placeholder.com/120" class="profile-img">
+  <h2>Hello Alberth Here 👋</h2>
+  <p>Creative • Tech • Programming</p>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>Information of me</h2>
+  <p>
+    I am Alberth Sandy D, a student specializing in Computer and Network Engineering.
+    I have skills in programming, photography, data analysis, and content creation.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div>Programming</div>
+    <div>Photography</div>
+    <div>Data Analysis</div>
+    <div>Content Editing</div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <h2>Portfolio</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Content</h3>
+      <p>Make a promosion content</p>
+    </div>
+
+    <div class="card">
+      <h3>Analysist Data</h3>
+      <p>Creating and maintaining accurate data</p>
+    </div>
+
+    <div class="card">
+      <h3>Programming</h3>
+      <p>Devvelop website</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact</h2>
+
+  <a href="https://wa.me/6281233519927" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" class="icon">
+  </a>
+
+  <a href="https://instagram.com/wang.mich_" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" class="icon">
+  </a>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Alberth Sandy</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// Smooth Scroll
+document.querySelectorAll("a").forEach(anchor => {
+  anchor.addEventListener("click", function(e) {
+    if (this.getAttribute("href").startsWith("#")) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute("href"))
+        .scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});
+
+// Card Animation
+const cards = document.querySelectorAll(".card");
+
+cards.forEach(card => {
+  card.style.opacity = "0";
+  card.style.transform = "translateY(50px)";
+  card.style.transition = "0.5s";
+});
+
+window.addEventListener("scroll", () => {
+  cards.forEach(card => {
+    let pos = card.getBoundingClientRect().top;
+    let screen = window.innerHeight;
+
+    if (pos < screen - 100) {
+      card.style.opacity = "1";
+      card.style.transform = "translateY(0)";
+    }
+  });
+});
+
+// Navbar effect
+const nav = document.querySelector("nav");
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 50) {
+    nav.style.background = "#0a0014";
+  } else {
+    nav.style.background = "#140028";
+  }
+});
+
+</script>
+
+</body>
+</html>
